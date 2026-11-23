@@ -113,12 +113,15 @@ abstract class AuthenticatedProvider implements ProviderInterface
 
     protected static function result($response, mixed $id): array
     {
+        $result = self::publication_response($response);
+        return $result['ok'] ? self::accepted($id) : $result;
+    }
+
+    protected static function publication_response($response): array
+    {
         $result = HttpClient::classify($response);
-        if (!$result['ok']) {
-            // Only retry when the server explicitly refused the publication at its rate limit.
-            return $result['retry'] && $result['code'] !== 'rate_limit' ? self::unknown() : $result;
-        }
-        return self::accepted($id);
+        // Only retry when the server explicitly refused the publication at its rate limit.
+        return !$result['ok'] && $result['retry'] && $result['code'] !== 'rate_limit' ? self::unknown() : $result;
     }
 
     protected static function accepted(mixed $id): array

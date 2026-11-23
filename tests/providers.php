@@ -108,7 +108,46 @@ $GLOBALS['mock_response'] = ['status' => 429, 'headers' => ['retry-after' => '18
 check(Publisher::send($x, $snapshot, $key)['retry_after'] === 180, 'Explicit rate-limit delays survive provider classification');
 $GLOBALS['mock_response'] = ['status' => 503];
 check(!empty(Publisher::send($x, $snapshot, $key)['unknown']), 'An ambiguous social publish stops for review');
-check(count(ProviderCatalog::all()) === 13, 'The catalog exposes 11 automatic social networks, WhatsApp and signed webhooks');
+
+$botToken = '123456789:synthetic-Bot_token';
+$botProviders = [
+    'bale' => ['@news', "https://tapi.bale.ai/bot$botToken/sendMessage", '{"ok":true,"result":{"message_id":42}}', '42'],
+    'eitaa' => ['news_channel', "https://eitaayar.ir/api/$botToken/sendMessage", '{"ok":true,"result":{"message_id":43}}', '43'],
+    'rubika' => ['c0example', "https://botapi.rubika.ir/v3/$botToken/sendMessage", '{"status":"OK","data":{"message_id":"44"}}', '44'],
+    'soroushplus' => ['-1001234567890', "https://api.splus.ir/bot$botToken/sendMessage", '{"ok":true,"result":{"message_id":18446744073709551615}}', '18446744073709551615'],
+];
+foreach ($botProviders as $provider => [$surface, $url, $body, $remoteId]) {
+    $connection = compact('provider', 'surface') + ['secret' => Security::encrypt($botToken)];
+    $requestCount = count($GLOBALS['requests']);
+    check(Publisher::compatible($connection, $snapshot)['compatible']
+        && Publisher::compatible($connection, ['text' => ''])['reason'] === 'message_empty'
+        && Publisher::compatible($connection, ['text' => str_repeat('ش', 4097)])['reason'] === 'message_too_long'
+        && count($GLOBALS['requests']) === $requestCount, "$provider previews Unicode text without network access");
+
+    $GLOBALS['mock_response'] = ['status' => 200, 'body' => $body];
+    check(Publisher::send($connection, $snapshot, $key) === ['ok' => true, 'remote_id' => $remoteId], "$provider records its message ID");
+    $request = $GLOBALS['last_request'];
+    check($request['url'] === $url && $request['args']['redirection'] === 0 && $request['args']['sslverify']
+        && !isset($request['args']['headers']['Authorization'])
+        && json_decode($request['args']['body'], true) === ['chat_id' => $surface, 'text' => $snapshot['text']], "$provider sends the exact text and destination to its HTTPS Bot API");
+
+    $requestCount = count($GLOBALS['requests']);
+    check(Publisher::send(['secret' => Security::encrypt('bad/token')] + $connection, $snapshot, $key)['code'] === 'authentication'
+        && Publisher::send(['endpoint' => 'https://example.com/'] + $connection, $snapshot, $key)['code'] === 'unsafe_endpoint'
+        && count($GLOBALS['requests']) === $requestCount, "$provider rejects unsafe tokens and custom endpoints");
+
+    $GLOBALS['mock_response'] = ['status' => 200, 'body' => $provider === 'rubika' ? '{"status":"INVALID_INPUT"}' : '{"ok":false,"error_code":400}'];
+    check(Publisher::send($connection, $snapshot, $key)['code'] === 'rejected', "$provider surfaces explicit API rejection");
+
+    $GLOBALS['mock_response'] = ['status' => 200, 'body' => $provider === 'rubika' ? '{"status":"OK"}' : '{"ok":true}'];
+    check(!empty(Publisher::send($connection, $snapshot, $key)['unknown']), "$provider requires a message ID before marking delivery sent");
+}
+$bale = ['provider' => 'bale', 'surface' => '@news', 'secret' => Security::encrypt($botToken)];
+$GLOBALS['mock_response'] = ['status' => 200, 'body' => '{"ok":false,"error_code":429,"parameters":{"retry_after":75}}'];
+check(Publisher::send($bale, $snapshot, $key) === ['ok' => false, 'code' => 'rate_limit', 'retry' => true, 'retry_after' => 75], 'Bot API rate limits preserve the requested delay');
+$GLOBALS['mock_response'] = ['status' => 503];
+check(Publisher::send($bale, $snapshot, $key) === ['ok' => false, 'code' => 'delivery_unknown', 'retry' => false, 'unknown' => true], 'Bot API transport failure is held for review');
+check(count(ProviderCatalog::all()) === 17, 'The catalog exposes 15 automatic social networks, WhatsApp and signed webhooks');
 foreach (array_keys(ProviderCatalog::all()) as $provider) {
     check(!empty(Publisher::capabilities($provider)['supported']), "$provider has a registered adapter");
 }

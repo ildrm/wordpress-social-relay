@@ -2,9 +2,9 @@
 
 Social Relay publishes public WordPress content to social destinations. A recipe selects a post type, a destination, a message template, and optional conditions. When a post first publishes, its matching recipes create background jobs with a saved snapshot of the content.
 
-**Version 1.0.0** includes a redesigned WordPress admin workspace and 11 automatic social integrations.
+Social Relay includes a WordPress admin workspace and 15 automatic social integrations.
 
-- **Automatic publishing** to Facebook Pages, Instagram professional accounts, Telegram channels and groups, LinkedIn, Threads, Mastodon, Bluesky, Pinterest, X, Tumblr, and Reddit.
+- **Automatic publishing** to Facebook Pages, Instagram professional accounts, Telegram, Bale, Eitaa, Rubika, Soroush Plus, LinkedIn, Threads, Mastodon, Bluesky, Pinterest, X, Tumblr, and Reddit.
 - **WhatsApp Channels** use a manual workflow. The plugin prepares the message, an administrator publishes it in WhatsApp, and the operator records the result in WordPress.
 - **Signed HTTPS webhooks** send a JSON payload to your own receiver.
 - **Publishing controls** include an initially paused queue, a per-post exclusion, destination-specific previews, conditional rules, custom field mapping, retry scheduling, and publication receipts.

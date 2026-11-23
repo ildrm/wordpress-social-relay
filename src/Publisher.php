@@ -10,6 +10,10 @@ final class Publisher
         $providers = $builtins ??= [
             'webhook' => new Providers\Webhook(),
             'telegram' => new Providers\Telegram(),
+            'bale' => new Providers\Bale(),
+            'eitaa' => new Providers\Eitaa(),
+            'rubika' => new Providers\Rubika(),
+            'soroushplus' => new Providers\SoroushPlus(),
             'facebook' => new Providers\Facebook(),
             'instagram' => new Providers\Instagram(),
             'whatsapp' => new Providers\WhatsApp(),

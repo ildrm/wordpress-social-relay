@@ -965,3 +965,36 @@ msgstr "انتشارهای شما در اینجا نمایش داده می‌ش�
 msgid "Your recipes"
 msgstr "دستورهای انتشار شما"
 
+msgid "Bale"
+msgstr "بله"
+
+msgid "Eitaa"
+msgstr "ایتا"
+
+msgid "Rubika"
+msgstr "روبیکا"
+
+msgid "Soroush Plus"
+msgstr "سروش پلاس"
+
+msgid "Use the numeric chat ID or a public @channel. Give your bot posting permissions."
+msgstr "شناسهٔ عددی گفتگو یا نام کاربری عمومی کانال همراه با @ را وارد کنید. به ربات دسترسی ارسال پیام بدهید."
+
+msgid "Send text and links to a channel or group through EitaaYar."
+msgstr "از طریق ایتایار، متن و پیوند را به کانال یا گروه بفرستید."
+
+msgid "Use the ID from EitaaYar or the public channel username without @. Add @sender with posting permissions."
+msgstr "شناسهٔ ایتایار یا نام کاربری عمومی کانال بدون @ را وارد کنید. ‎@sender‎ را با دسترسی ارسال پیام اضافه کنید."
+
+msgid "EitaaYar API token"
+msgstr "توکن API ایتایار"
+
+msgid "Copy the API token from your EitaaYar dashboard."
+msgstr "توکن API را از پنل ایتایار کپی کنید."
+
+msgid "Use the chat_id returned by the Rubika Bot API. Give your bot posting permissions."
+msgstr "شناسهٔ chat_id را از API بات روبیکا بردارید. به بات دسترسی ارسال پیام بدهید."
+
+msgid "Use a Soroush Plus Bot API token."
+msgstr "توکن بات سروش پلاس را وارد کنید."
+

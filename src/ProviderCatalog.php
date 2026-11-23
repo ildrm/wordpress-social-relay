@@ -31,6 +31,30 @@ final class ProviderCatalog
                 __('Bot token', 'social-relay'), __('Copy the token from BotFather.', 'social-relay'),
                 'https://core.telegram.org/bots/api#sendmessage', "{title}\n{excerpt}\n{url}"
             ),
+            'bale' => self::entry(
+                __('Bale', 'social-relay'), __('Send text and links to a channel or group through your bot.', 'social-relay'), 'dashicons-megaphone',
+                __('Channel or group ID', 'social-relay'), __('Use the numeric chat ID or a public @channel. Give your bot posting permissions.', 'social-relay'),
+                __('Bot token', 'social-relay'), __('Copy the token from BotFather.', 'social-relay'),
+                'https://docs.bale.ai/#sendmessage', "{title}\n{excerpt}\n{url}"
+            ),
+            'eitaa' => self::entry(
+                __('Eitaa', 'social-relay'), __('Send text and links to a channel or group through EitaaYar.', 'social-relay'), 'dashicons-format-chat',
+                __('Channel or group ID', 'social-relay'), __('Use the ID from EitaaYar or the public channel username without @. Add @sender with posting permissions.', 'social-relay'),
+                __('EitaaYar API token', 'social-relay'), __('Copy the API token from your EitaaYar dashboard.', 'social-relay'),
+                'https://eitaayar.ir/assets/download/API_eitaayar.ir.pdf', "{title}\n{excerpt}\n{url}"
+            ),
+            'rubika' => self::entry(
+                __('Rubika', 'social-relay'), __('Send text and links to a channel or group through your bot.', 'social-relay'), 'dashicons-groups',
+                __('Channel or group ID', 'social-relay'), __('Use the chat_id returned by the Rubika Bot API. Give your bot posting permissions.', 'social-relay'),
+                __('Bot token', 'social-relay'), __('Copy the token from BotFather.', 'social-relay'),
+                'https://rubika.ir/botapi/group-channel', "{title}\n{excerpt}\n{url}"
+            ),
+            'soroushplus' => self::entry(
+                __('Soroush Plus', 'social-relay'), __('Send text and links to a channel or group through your bot.', 'social-relay'), 'dashicons-format-status',
+                __('Channel or group ID', 'social-relay'), __('Use the numeric chat ID or a public @channel. Give your bot posting permissions.', 'social-relay'),
+                __('Bot token', 'social-relay'), __('Use a Soroush Plus Bot API token.', 'social-relay'),
+                'https://soroushplus.com/p/documents/bot-platform', "{title}\n{excerpt}\n{url}"
+            ),
             'linkedin' => self::entry(
                 'LinkedIn', __('Share a post as a member or organization.', 'social-relay'), 'dashicons-businessperson',
                 __('Author URN', 'social-relay'), __('Use urn:li:person:… or urn:li:organization:…', 'social-relay'),
