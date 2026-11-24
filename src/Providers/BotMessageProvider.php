@@ -14,6 +14,10 @@ abstract class BotMessageProvider extends AuthenticatedProvider
             'text' => $snapshot['text'],
         ]);
         $result = self::publication_response($response);
+        if (($result['code'] ?? '') === 'rate_limit') {
+            $data = self::json($response);
+            $result['retry_after'] = max($result['retry_after'], self::retry_after($data));
+        }
         if (!$result['ok']) {
             return $result;
         }
@@ -26,12 +30,16 @@ abstract class BotMessageProvider extends AuthenticatedProvider
         if ($ok === false) {
             $code = $data['error_code'] ?? null;
             if (in_array($code, [429, '429'], true)) {
-                $delay = $data['parameters']['retry_after'] ?? 0;
-                $seconds = (is_int($delay) || is_string($delay)) && ctype_digit((string) $delay) ? (int) $delay : 0;
-                return ['ok' => false, 'code' => 'rate_limit', 'retry' => true, 'retry_after' => min(86400, $seconds)];
+                return ['ok' => false, 'code' => 'rate_limit', 'retry' => true, 'retry_after' => self::retry_after($data)];
             }
             return self::failure(in_array($code, [401, 403, '401', '403'], true) ? 'authentication' : 'rejected');
         }
         return $ok === true ? self::accepted($data['result']['message_id'] ?? null) : self::unknown();
+    }
+
+    private static function retry_after(array $data): int
+    {
+        $delay = $data['parameters']['retry_after'] ?? 0;
+        return (is_int($delay) || is_string($delay)) && ctype_digit((string) $delay) ? min(86400, (int) $delay) : 0;
     }
 }

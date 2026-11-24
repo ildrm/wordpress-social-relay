@@ -74,6 +74,15 @@ $protected = $post_id('Password protected publication', 'test-only');
 verify(!$job($protected) && !Plugin::preview(get_post($protected))[0]['eligible'], 'password-protected posts are skipped and previewed as ineligible');
 $original = $post_id('Public post matching the real normalized type');
 verify($job($original)['status'] === 'queued' && Plugin::queue_post(get_post($original)) === 0, 'normal first-publication hook matches type and deduplicates identical content');
+update_option('social_relay_field_mapping', ['post' => ['mapped_value' => '_sr_test_value']]);
+$rule = ['field' => 'field:mapped_value', 'operator' => 'neq', 'value' => 'internal'];
+$content = SocialRelay\Content::normalize(get_post($original));
+verify(!SocialRelay\Rules::evaluate($rule, $content)['pass'], 'missing mapped metadata does not match a negative filter');
+update_post_meta($original, '_sr_test_value', '0');
+$content = SocialRelay\Content::normalize(get_post($original));
+verify(SocialRelay\Rules::evaluate($rule, $content)['pass'] && $content['fields']['mapped_value'] === '0', 'zero-valued mapped metadata remains available to recipes');
+delete_post_meta($original, '_sr_test_value');
+delete_option('social_relay_field_mapping');
 $savedJob = $job($original);
 // An older recipe may already have queued the same text and destination.
 $wpdb->update($jobs, ['recipe_id' => 0], ['id' => $savedJob['id']]);

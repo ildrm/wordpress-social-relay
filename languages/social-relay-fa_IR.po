@@ -283,6 +283,9 @@ msgstr "نام ساب‌ردیت را بدون پیشوند r/ وارد کنید
 msgid "Enter your handle without @, or your account DID."
 msgstr "نام کاربری خود را بدون @ وارد کنید یا شناسهٔ DID را بنویسید."
 
+msgid "Does not equal"
+msgstr "برابر نیست"
+
 msgid "Equals"
 msgstr "برابر با"
 
@@ -748,11 +751,11 @@ msgstr "اتصال مقصد وجود ندارد یا غیرفعال است."
 msgid "The connection secret could not be read. Replace it on the destination."
 msgstr "خواندن اطلاعات محرمانهٔ اتصال ممکن نبود. آن را در مقصد جایگزین کنید."
 
-msgid "The destination could not be reached. It will be retried."
-msgstr "دسترسی به مقصد ممکن نبود. ارسال دوباره امتحان می‌شود."
+msgid "The destination could not be reached."
+msgstr "دسترسی به مقصد ممکن نبود."
 
-msgid "The destination is temporarily unavailable. It will be retried."
-msgstr "مقصد موقتاً در دسترس نیست. ارسال دوباره امتحان می‌شود."
+msgid "The destination is temporarily unavailable."
+msgstr "مقصد موقتاً در دسترس نیست."
 
 msgid "The destination may have accepted the message. Check the destination before retrying."
 msgstr "ممکن است مقصد پیام را پذیرفته باشد. پیش از تلاش دوباره، مقصد را بررسی کنید."
@@ -760,8 +763,8 @@ msgstr "ممکن است مقصد پیام را پذیرفته باشد. پیش �
 msgid "The destination rejected the publication. Check the connection and payload."
 msgstr "مقصد انتشار را نپذیرفت. اتصال و محتوای ارسالی را بررسی کنید."
 
-msgid "The destination requested a slower rate. It will be retried."
-msgstr "مقصد درخواست کاهش سرعت ارسال کرد. ارسال دوباره امتحان می‌شود."
+msgid "The destination requested a slower rate."
+msgstr "مقصد درخواست کاهش سرعت ارسال کرد."
 
 msgid "The destination URL is unsafe or unavailable."
 msgstr "نشانی مقصد ناامن است یا در دسترس نیست."
@@ -784,8 +787,8 @@ msgstr "نوشته یا مقصد برای انتشار دستی در دسترس 
 msgid "The provider could not process the image. Check its format, dimensions and public accessibility."
 msgstr "شبکه نتوانست تصویر را پردازش کند. قالب، ابعاد و دسترسی عمومی آن را بررسی کنید."
 
-msgid "The provider is preparing the image. Check again after the next attempt."
-msgstr "شبکه در حال آماده‌سازی تصویر است. پس از تلاش بعدی دوباره بررسی کنید."
+msgid "The provider is preparing the image."
+msgstr "شبکه در حال آماده‌سازی تصویر است."
 
 msgid "The provider rejected the credentials. Check the token, its permissions and expiration."
 msgstr "شبکه اطلاعات دسترسی را نپذیرفت. توکن، مجوزها و تاریخ انقضای آن را بررسی کنید."

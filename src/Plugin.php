@@ -165,6 +165,9 @@ final class Plugin
     private static function enqueue(\WP_Post $post, bool $missing_only = false, bool $apply = true): int|false
     {
         if (!Database::ready()) {
+            if (!$apply) {
+                return false;
+            }
             // First-publish hooks can run during a CLI import before any administrator has visited.
             Database::activate();
             if (!Database::ready()) {

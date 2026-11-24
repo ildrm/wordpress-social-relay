@@ -226,7 +226,7 @@ final class Recipes extends Page
     private static function operators(): array
     {
         return [
-            'eq' => __('Equals', 'social-relay'), 'contains' => __('Contains', 'social-relay'), 'exists' => __('Has a value', 'social-relay'),
+            'eq' => __('Equals', 'social-relay'), 'neq' => __('Does not equal', 'social-relay'), 'contains' => __('Contains', 'social-relay'), 'exists' => __('Has a value', 'social-relay'),
             'gt' => __('Greater than', 'social-relay'), 'gte' => __('At least', 'social-relay'),
             'lt' => __('Less than', 'social-relay'), 'lte' => __('At most', 'social-relay'),
         ];

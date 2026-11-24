@@ -71,7 +71,7 @@ final class Rules
             return $content['source_type'] ?? $content['post_type'] ?? null;
         }
         if (str_starts_with($field, 'taxonomy:')) {
-            return $content['taxonomies'][substr($field, 9)] ?? [];
+            return $content['taxonomies'][substr($field, 9)] ?? null;
         }
         if (str_starts_with($field, 'field:')) {
             return $content['fields'][substr($field, 6)] ?? null;

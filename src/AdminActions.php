@@ -194,7 +194,9 @@ final class AdminActions
             }
         } elseif (in_array($action, ['retry_job', 'cancel_job', 'retry_unknown', 'confirm_delivery', 'confirm_manual'], true)) {
             $page = 'social-relay-jobs';
-            $notice = self::update_job($action, absint(self::posted('id')), $now);
+            $id = absint(self::posted('id'));
+            $notice = self::update_job($action, $id, $now);
+            $return = ['job' => $id];
         }
         wp_safe_redirect(add_query_arg(['page' => $page, 'sr_notice' => $notice] + $return, admin_url('admin.php')));
         exit;

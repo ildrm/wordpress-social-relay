@@ -1,6 +1,7 @@
 <?php
 namespace SocialRelay\Admin;
 
+use SocialRelay\ConnectionConfig;
 use SocialRelay\Database;
 use SocialRelay\Plugin;
 use SocialRelay\ProviderCatalog;
@@ -201,7 +202,7 @@ final class Publications extends Page
         $id = (int) $row['id'];
         $channel = (string) ($row['surface'] ?? '');
         $manualReady = $post && Plugin::can_publish($post) && !empty($row['active']) && !empty($provider['manual'])
-            && preg_match('~^https://(?:www\.)?whatsapp\.com/channel/[A-Za-z0-9_-]+/?$~D', $channel) && is_string($snapshot['text'] ?? null);
+            && ConnectionConfig::valid_surface('whatsapp', $channel) && is_string($snapshot['text'] ?? null);
         ?>
         <div class="sr-manual">
             <h3><?php esc_html_e('Publish to WhatsApp Channel', 'social-relay'); ?></h3>

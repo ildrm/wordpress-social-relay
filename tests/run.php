@@ -108,6 +108,9 @@ check(SocialRelay\Publisher::send($connection, $snapshot, 'key')['code'] === 'ra
 $telegram = ['provider' => 'telegram', 'surface' => '@examplechannel', 'secret' => SocialRelay\Security::encrypt('123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcd')];
 $GLOBALS['mock_response'] = ['status' => 200, 'body' => '{"ok":true,"result":{"message_id":42}}'];
 check(SocialRelay\Publisher::send($telegram, $snapshot, 'key')['remote_id'] === '42', 'Telegram sendMessage response is parsed');
+$GLOBALS['mock_response'] = ['status' => 429, 'headers' => ['retry-after' => '45'], 'body' => '{"ok":false,"error_code":429,"parameters":{"retry_after":600}}'];
+check(SocialRelay\Publisher::send($telegram, $snapshot, 'key')['retry_after'] === 600, 'Telegram preserves the longest server delay on a rate-limited send');
+check(SocialRelay\Publisher::compatible($telegram, ['text' => str_repeat('س', 4096)])['compatible'], 'Telegram accepts 4096 Unicode characters even without mbstring');
 check(SocialRelay\Publisher::capabilities('telegram')['max_characters'] === 4096, 'Telegram capability is exposed to validation and UI');
 $long = $snapshot; $long['text'] = str_repeat('a', 4097);
 check(!SocialRelay\Publisher::compatible($telegram, $long)['compatible'], 'Telegram over-limit text is rejected at preview');

@@ -96,9 +96,9 @@ final class Security
     {
         $messages = [
             'unsafe_endpoint' => __('The destination URL is unsafe or unavailable.', 'social-relay'),
-            'network' => __('The destination could not be reached. It will be retried.', 'social-relay'),
-            'rate_limit' => __('The destination requested a slower rate. It will be retried.', 'social-relay'),
-            'temporary' => __('The destination is temporarily unavailable. It will be retried.', 'social-relay'),
+            'network' => __('The destination could not be reached.', 'social-relay'),
+            'rate_limit' => __('The destination requested a slower rate.', 'social-relay'),
+            'temporary' => __('The destination is temporarily unavailable.', 'social-relay'),
             'rejected' => __('The destination rejected the publication. Check the connection and payload.', 'social-relay'),
             'connection' => __('The connection is missing or disabled.', 'social-relay'),
             'secret' => __('The connection secret could not be read. Replace it on the destination.', 'social-relay'),
@@ -109,7 +109,7 @@ final class Security
             'image_format' => __('This destination needs a supported featured image format.', 'social-relay'),
             'source_url' => __('This destination needs a valid post permalink.', 'social-relay'),
             'single_line_required' => __('The provider requires a single-line title. Try the {title} token on its own.', 'social-relay'),
-            'media_processing' => __('The provider is preparing the image. Check again after the next attempt.', 'social-relay'),
+            'media_processing' => __('The provider is preparing the image.', 'social-relay'),
             'media_failed' => __('The provider could not process the image. Check its format, dimensions and public accessibility.', 'social-relay'),
             'manual_required' => __('Open the channel and publish the prepared message in WhatsApp.', 'social-relay'),
             'delivery_unknown' => __('The destination may have accepted the message. Check the destination before retrying.', 'social-relay'),

@@ -43,7 +43,7 @@ final class Content
                 continue;
             }
             $value = get_post_meta($post->ID, $source, true);
-            if (is_scalar($value)) {
+            if (is_scalar($value) && ($value !== '' || metadata_exists('post', $post->ID, $source))) {
                 $content['fields'][$target] = (string) $value;
             }
         }
